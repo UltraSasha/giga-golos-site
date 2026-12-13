@@ -6,6 +6,16 @@
 <title>Гига Голос — диктовка для Linux</title>
 <meta name="description" content="Зажмите клавишу и говорите: текст появится там, где курсор. Распознавание речи прямо на компьютере, без интернета. Ubuntu 22.04 и новее.">
 <meta name="theme-color" content="#2433C8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Гига Голос">
+<meta property="og:title" content="Гига Голос — диктовка для Linux">
+<meta property="og:description" content="Зажмите клавишу и говорите: текст появится там, где курсор. Распознавание речи на компьютере, без интернета.">
+<meta property="og:image" content="https://ultrasasha.github.io/giga-golos-site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="en/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
@@ -31,6 +41,7 @@
     <ul>
       <li><a href="#how">Как это работает</a></li>
       <li><a href="#install">Установка</a></li>
+      <li><a href="commands.html">Команды</a></li>
       <li><a href="#faq">Вопросы</a></li>
       <li><a href="https://github.com/UltraSasha/giga-golos">GitHub</a></li>
     </ul>
@@ -42,8 +53,8 @@
       <p class="lead">Текст появится там, где стоит курсор: в письме, в чате, в редакторе кода.
         Речь распознаётся прямо на компьютере, без интернета.</p>
       <p class="cta">
-        <a class="button" href="https://github.com/UltraSasha/giga-golos/releases/latest">Скачать для Ubuntu</a>
-        <span class="cta-note">Пакет .deb, Ubuntu 22.04 и новее, бесплатно</span>
+        <a class="button" href="downloads/giga-pisar_0.9.0_all.deb" download>Скачать для Ubuntu</a>
+        <span class="cta-note">Версия 0.9.0, пакет .deb, Ubuntu 22.04 и новее, бесплатно</span>
       </p>
     </div>
 
@@ -191,13 +202,13 @@
   <ol class="install-steps">
     <li>
       <h3>Скачайте пакет</h3>
-      <p>Файл <code>giga-golos_*.deb</code> весит меньше мегабайта.</p>
-      <p><a class="button button-quiet" href="https://github.com/UltraSasha/giga-golos/releases/latest">Скачать .deb</a></p>
+      <p>Файл <code>giga-pisar_0.9.0_all.deb</code>, около 140 КБ.</p>
+      <p><a class="button button-quiet" href="downloads/giga-pisar_0.9.0_all.deb" download>Скачать .deb</a></p>
     </li>
     <li>
       <h3>Установите</h3>
       <p>Двойным щелчком по файлу или командой:</p>
-      <pre><code>sudo apt install ./giga-golos_*.deb</code></pre>
+      <pre><code>sudo apt install ./giga-pisar_0.9.0_all.deb</code></pre>
     </li>
     <li>
       <h3>Запустите и подождите один раз</h3>
@@ -259,6 +270,12 @@
       лицензия MIT, © 2026 giga-pisar contributors.
       Распознавание речи — модель GigaAM от SberDevices, лицензия MIT.
       Шрифты Golos Text и Unbounded, лицензия SIL OFL.</p>
+    <ul class="foot-links">
+      <li><a href="changelog.html">Что нового</a></li>
+      <li><a href="commands.html">Голосовые команды</a></li>
+      <li><a href="https://github.com/UltraSasha/giga-golos-site/issues/new">Сообщить об ошибке</a></li>
+      <li><a href="en/">English</a></li>
+    </ul>
   </div>
 </footer>
 
