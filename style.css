@@ -157,8 +157,16 @@ main > section {
   box-shadow: 0 24px 48px -18px rgba(6, 10, 60, 0.55);
   overflow: hidden;
 }
-.window-top { display: flex; gap: 6px; padding: 10px 14px; background: #E3E8F6; }
-.window-top span { width: 10px; height: 10px; border-radius: 50%; background: #BFC6DE; }
+/* Заголовок окна как в GNOME: название по центру, круглая кнопка закрытия справа. */
+.window-top { position: relative; display: grid; place-items: center; height: 2.6rem;
+  background: #EBEEF6; border-bottom: 1px solid #DCE1EE; }
+.window-title { font-size: var(--s-1); font-weight: 600; color: #3A4066; }
+.window-close { position: absolute; right: 0.7rem; top: 50%; width: 1.4rem; height: 1.4rem; margin-top: -0.7rem;
+  border-radius: 50%; background: #DADFEC; }
+.window-close::before, .window-close::after { content: ""; position: absolute; left: 50%; top: 50%;
+  width: 0.6rem; height: 1.5px; margin: -0.75px 0 0 -0.3rem; background: #3A4066; border-radius: 1px; }
+.window-close::before { transform: rotate(45deg); }
+.window-close::after { transform: rotate(-45deg); }
 .doc {
   min-height: 7.5rem;
   padding: 1.1rem 1.25rem 1.3rem;
