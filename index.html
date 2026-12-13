@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гига Голос — диктовка для Linux</title>
+<meta name="description" content="Зажмите клавишу и говорите: текст появится там, где курсор. Распознавание речи прямо на компьютере, без интернета. Ubuntu 22.04 и новее.">
+<meta name="theme-color" content="#2433C8">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+
+<header class="hero">
+  <nav class="bar" aria-label="Разделы">
+    <a class="wordmark" href="./" aria-label="Гига Голос, на главную">
+      <img src="logo.svg" alt="" width="36" height="36">
+      <span>Гига Голос</span>
+    </a>
+    <ul>
+      <li><a href="#how">Как это работает</a></li>
+      <li><a href="#install">Установка</a></li>
+      <li><a href="#faq">Вопросы</a></li>
+      <li><a href="https://github.com/UltraSasha/giga-golos">GitHub</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1>Зажмите клавишу и говорите</h1>
+      <p class="lead">Текст появится там, где стоит курсор: в письме, в чате, в редакторе кода.
+        Речь распознаётся прямо на компьютере, без интернета.</p>
+      <p class="cta">
+        <a class="button" href="https://github.com/UltraSasha/giga-golos/releases/latest">Скачать для Ubuntu</a>
+        <span class="cta-note">Пакет .deb, Ubuntu 22.04 и новее, бесплатно</span>
+      </p>
+    </div>
+
+    <div class="stage" aria-label="Попробуйте: зажмите клавишу">
+      <div class="window" aria-hidden="false">
+        <div class="window-top" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="doc" id="doc" aria-live="polite">Напиши Вите, что встреча переносится на пятницу, в три часа.</p>
+      </div>
+      <div class="pill" id="pill" data-state="idle" aria-hidden="true">
+        <span class="dot"></span>
+        <span class="pill-label" id="pill-label">Готов</span>
+        <span class="meter"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <button class="key" id="key" type="button" aria-describedby="key-hint">
+        <span class="key-small">правый</span>
+        <span class="key-main">Ctrl</span>
+      </button>
+      <p class="key-hint" id="key-hint">Зажмите клавишу мышью, пальцем или пробелом и отпустите</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="said" aria-labelledby="said-title">
+  <h2 id="said-title">Что вы говорите и что получается</h2>
+  <p class="section-lead">Гига Голос не просто записывает слова. Он убирает «э-э», ставит знаки,
+    знает, как пишутся названия, и слушается команд.</p>
+
+  <table class="pairs">
+    <thead>
+      <tr><th scope="col">Вы говорите</th><th scope="col">В тексте</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><q>э-э встреча в пятницу запятая в три точка</q></td>
+        <td>Встреча в пятницу, в три.
+          <small>Знаки препинания голосом, заминки убираются сами</small></td>
+      </tr>
+      <tr>
+        <td><q>залей на гитхаб и проверь в винде</q></td>
+        <td>Залей на GitHub и проверь в Windows
+          <small>Словарь из трёх тысяч названий, терминов и сокращений; свои слова добавляются в настройках</small></td>
+      </tr>
+      <tr>
+        <td><q>в общем короче мы решили что релиз в среду. Голос, сделай официальнее</q></td>
+        <td>Принято решение выпустить релиз в среду.
+          <small>Мозг правит текст нейросетью, когда вы его включили</small></td>
+      </tr>
+      <tr>
+        <td>Выделили абзац и сказали <q>сделай короче</q></td>
+        <td>Абзац заменился сокращённым
+          <small>Команды над выделенным текстом; Ctrl+Z вернёт как было</small></td>
+      </tr>
+      <tr>
+        <td><q>Голос, ещё раз, попроще</q></td>
+        <td>Прошлая диктовка переписана заново
+          <small>В течение двух минут после вставки</small></td>
+      </tr>
+      <tr>
+        <td><q>…ой нет. Голос, отмена</q></td>
+        <td><span class="nothing">Ничего не вставилось</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-title">
+  <h2 id="how-title">Одна диктовка, пять шагов</h2>
+  <p class="section-lead">Внизу экрана всё это время видна небольшая плашка. По ней понятно, что сейчас происходит.</p>
+  <ol class="steps">
+    <li>
+      <span class="chip chip-rec">Слушаю</span>
+      <h3>Вы держите клавишу</h3>
+      <p>Идёт запись, музыка на это время становится тише. Можно нажать коротко: тогда запись идёт сама до следующего нажатия.</p>
+    </li>
+    <li>
+      <span class="chip">Договаривайте…</span>
+      <h3>Отпустили раньше времени</h3>
+      <p>Детектор голоса слышит, что фраза не закончена, и дослушивает её до паузы.</p>
+    </li>
+    <li>
+      <span class="chip">Распознаю</span>
+      <h3>Речь становится текстом</h3>
+      <p>Это делает модель GigaAM прямо на компьютере. Обычная фраза распознаётся за доли секунды.</p>
+    </li>
+    <li>
+      <span class="chip">Причёсываю…</span>
+      <h3>Текст приводится в порядок</h3>
+      <p>Знаки препинания, словарь, команды. Если включён Мозг, он поправит формулировки.</p>
+    </li>
+    <li>
+      <span class="chip chip-done">Готово</span>
+      <h3>Текст на месте</h3>
+      <p>Вставляется в окно, где стоит курсор. Что было в буфере обмена, туда же и вернётся.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="private" aria-labelledby="private-title">
+  <h2 id="private-title">Голос не уходит из компьютера</h2>
+  <div class="private-cols">
+    <p>Распознавание работает без интернета: модель хранится у вас на диске. Запись не сохраняется,
+      если вы сами не включили это в настройках.</p>
+    <p>Мозг включается по желанию. Он может работать прямо на компьютере, а если вы подключили
+      его через интернет, туда уходит только готовый текст. Звук не уходит никогда.</p>
+  </div>
+</section>
+
+<section class="systems" aria-labelledby="systems-title">
+  <h2 id="systems-title">На каких системах работает</h2>
+  <div class="table-wrap">
+    <table class="grid">
+      <thead>
+        <tr><th scope="col">Система</th><th scope="col">Клавиша</th><th scope="col">Окна</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Ubuntu 25.04 и новее</th><td>Любая клавиша; держать или нажать дважды</td><td>Есть</td></tr>
+        <tr><th scope="row">Ubuntu 24.04</th><td>Сочетание вроде Ctrl+Alt+Пробел: нажали, сказали, нажали ещё раз. В сеансе Xorg — любая клавиша</td><td>Есть</td></tr>
+        <tr><th scope="row">Ubuntu 22.04</th><td>Так же, как на 24.04</td><td>Есть, в упрощённом оформлении</td></tr>
+        <tr><th scope="row">Ubuntu 20.04</th><td colspan="2">Не поддерживается: слишком старая версия Python</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Debian 12 и другие системы на основе Ubuntu с теми же версиями пакетов тоже подходят.
+    Сеансы Wayland и X11 поддерживаются оба.</p>
+</section>
+
+<section class="install" id="install" aria-labelledby="install-title">
+  <h2 id="install-title">Установка</h2>
+  <ol class="install-steps">
+    <li>
+      <h3>Скачайте пакет</h3>
+      <p>Файл <code>giga-golos_*.deb</code> весит меньше мегабайта.</p>
+      <p><a class="button button-quiet" href="https://github.com/UltraSasha/giga-golos/releases/latest">Скачать .deb</a></p>
+    </li>
+    <li>
+      <h3>Установите</h3>
+      <p>Двойным щелчком по файлу или командой:</p>
+      <pre><code>sudo apt install ./giga-golos_*.deb</code></pre>
+    </li>
+    <li>
+      <h3>Запустите и подождите один раз</h3>
+      <p>Откройте «Гига Голос» из меню приложений. При первом запуске он скачает модель
+        распознавания, около 170 МБ, и больше к этому не вернётся.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Вопросы</h2>
+  <details>
+    <summary>Нужен ли интернет?</summary>
+    <p>Только чтобы установить программу и при первом запуске скачать модель. Дальше диктовка
+      работает без сети. Интернет нужен лишь Мозгу, если вы подключили его к сервису в сети.</p>
+  </details>
+  <details>
+    <summary>Какую клавишу нажимать?</summary>
+    <p>По умолчанию правый Ctrl, а на Ubuntu 22.04 и 24.04 под Wayland — Ctrl+Alt+Пробел.
+      Сменить можно в главном окне: «Сменить клавишу», затем нажать нужное сочетание.</p>
+  </details>
+  <details>
+    <summary>Почему на Ubuntu 22.04 и 24.04 клавишу нельзя держать?</summary>
+    <p>В этих версиях GNOME под Wayland программа узнаёт только о нажатии сочетания, но не об
+      отпускании. Поэтому там так: нажали, сказали, нажали ещё раз. В сеансе Xorg и на Ubuntu 25.04
+      и новее клавишу можно держать.</p>
+  </details>
+  <details>
+    <summary>Сколько нужно места и памяти?</summary>
+    <p>Около 250 МБ на диске и около 500 МБ памяти, пока модель загружена. Если долго не диктовать,
+      модель выгружается сама.</p>
+  </details>
+  <details>
+    <summary>Какие языки понимает?</summary>
+    <p>Русский. Английские названия программ и сервисов пишутся правильно благодаря словарю.</p>
+  </details>
+  <details>
+    <summary>Чем Гига Голос отличается от Гига Писаря?</summary>
+    <p>Гига Голос вырос из Гига Писаря, открытой программы диктовки. В нём есть окна с
+      настройками и историей, Мозг, словарь, плашка на экране, поддержка Wayland и пакет для Ubuntu.</p>
+  </details>
+  <details>
+    <summary>Есть ли версия для Windows или macOS?</summary>
+    <p>Нет, Гига Голос сделан для Linux. Для Windows есть
+      <a href="https://github.com/moznoazachem/giga-pisar-cli">Гига Писарь</a>.</p>
+  </details>
+  <details>
+    <summary>Сколько стоит?</summary>
+    <p>Нисколько. Программа бесплатная, исходный код открыт.</p>
+  </details>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <p class="foot-mark"><img src="logo.svg" alt="" width="28" height="28"> Гига Голос</p>
+    <p>Основан на <a href="https://github.com/moznoazachem/giga-pisar-cli">Гига Писаре</a>,
+      лицензия MIT, © 2026 giga-pisar contributors.
+      Распознавание речи — модель GigaAM от SberDevices, лицензия MIT.
+      Шрифты Golos Text и Unbounded, лицензия SIL OFL.</p>
+  </div>
+</footer>
+
+</body>
+</html>
