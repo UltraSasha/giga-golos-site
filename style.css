@@ -104,7 +104,9 @@ main > section {
   font-family: var(--display); font-weight: 700; font-size: var(--s1);
   text-decoration: none;
 }
-.wordmark img { border-radius: 10px; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25); }
+.wordmark img, .logo-live { border-radius: 10px; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25); }
+/* Полоски значка прыгают, пока демо «слушает» */
+.logo-live .lb { transform-box: fill-box; transform-origin: center; transition: transform 0.09s; }
 .bar ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; padding: 0; font-size: var(--s0); }
 .bar a { text-decoration: none; opacity: 0.88; }
 .bar a:hover { opacity: 1; text-decoration: underline; }
@@ -339,6 +341,45 @@ details p { padding: 0 0 1.2rem; color: var(--muted); max-width: 62ch; }
 .foot-mark img { border-radius: 8px; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25); }
 .foot-grid p:last-child { max-width: 70ch; }
 
+
+/* ── пары: сказанное превращается в итог */
+.morph { display: inline; }
+.morph .m-said { color: var(--muted); font-weight: 400; transition: opacity 0.3s, color 0.3s; }
+.morph .m-said.strike { text-decoration: line-through; text-decoration-color: var(--rec); opacity: 0.5; }
+.morph .m-out { background-image: linear-gradient(var(--marker), var(--marker));
+  background-repeat: no-repeat; background-size: 0% 100%; transition: background-size 0.5s ease-out;
+  color: inherit; }
+.morph .m-out.lit { background-size: 100% 100%; color: var(--night); }
+.morph .m-out.unlit { background-size: 100% 0%; transition: background-size 0.8s ease-in; }
+.morph .m-chip { display: inline-block; font-size: var(--s-1); font-weight: 500; padding: 0.05rem 0.55rem;
+  border-radius: 999px; background: var(--night); color: #fff; margin-right: 0.4rem; }
+.morph .m-caret { display: inline-block; width: 2px; height: 1.05em; vertical-align: -0.15em;
+  background: var(--ultra); animation: blink 1s steps(1) infinite; }
+
+/* ── шаги: живая плашка и полоса прогресса */
+.steps-live { margin-top: 2.25rem; display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+.pill-dark { background: var(--night); }
+:root[data-theme="dark"] .pill-dark { background: #2A3270; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pill-dark { background: #2A3270; } }
+.steps-track { flex: 1 1 12rem; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.steps-track span { display: block; height: 100%; width: 0; background: var(--ultra); transition: width 0.5s ease; }
+.steps li { transition: opacity 0.35s; }
+.steps.live li { opacity: 0.45; }
+.steps.live li.on { opacity: 1; }
+.steps.live li.on::before { color: var(--rec); }
+.steps.live li.on .chip { transform: scale(1.06); }
+.chip { transition: transform 0.25s; }
+
+/* ── приватность: волна мечется внутри рамки */
+.private-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem); gap: 2rem 3rem; align-items: end; }
+.box { position: relative; height: 9.5rem; border: 2px dashed var(--ultra); border-radius: 18px; overflow: hidden; }
+.box-label { position: absolute; left: 0.9rem; bottom: 0.55rem; font-size: var(--s-1); color: var(--muted); }
+.wave { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: 4px; height: 3.2rem; will-change: transform; }
+.wave i { width: 5px; border-radius: 3px; background: var(--ultra); height: 10px; transition: height 0.12s; }
+:root[data-theme="dark"] .wave i, :root[data-theme="dark"] .box { border-color: #8C98FF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wave i { background: #8C98FF; } :root:not([data-theme="light"]) .box { border-color: #8C98FF; } }
+@media (max-width: 900px) { .private-head { grid-template-columns: 1fr; } }
+
 /* ── узкие экраны */
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
@@ -369,3 +410,6 @@ details p { padding: 0 0 1.2rem; color: var(--muted); max-width: 62ch; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

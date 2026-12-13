@@ -22,6 +22,14 @@
   var label = document.getElementById("pill-label");
   if (!key || !doc || !pill) return;
   var bars = pill.querySelectorAll(".meter i");
+  var logoBars = document.querySelectorAll(".logo-live .lb");
+  var heroVisible = true, lastTouch = -1e9;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      heroVisible = es[0].isIntersecting;
+      if (heroVisible && !held && pill.getAttribute("data-state") === "idle") scheduleLoop(1200);
+    }).observe(document.querySelector(".hero"));
+  }
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var phrase = 0, tokens = [], spans = [], shown = 0;
@@ -43,11 +51,15 @@
         for (var i = 0; i < bars.length; i++) {
           bars[i].style.height = (4 + Math.round(Math.random() * 12)) + "px";
         }
+        for (var k = 0; k < logoBars.length; k++) {
+          logoBars[k].style.transform = "scaleY(" + (0.45 + Math.random() * 0.75).toFixed(2) + ")";
+        }
       }, 90);
     }
     if (!live) {
       clearInterval(meterTimer); meterTimer = null;
       for (var j = 0; j < bars.length; j++) bars[j].style.height = "";
+      for (var m = 0; m < logoBars.length; m++) logoBars[m].style.transform = "";
     }
   }
 
@@ -126,6 +138,7 @@
         later(function () {
           spans.forEach(function (s) { s.classList.remove("fix"); });
           setState("idle", "Готов");
+          scheduleLoop(2600);
         }, 1800);
       }, delay + 420);
     }, calm ? 0 : 520);
@@ -139,8 +152,31 @@
     }
   }
 
+  // Пока первый экран виден и человек сам не жал клавишу — показываем следующую фразу.
+  var loopTimer = null;
+  function scheduleLoop(ms) {
+    if (calm) return;
+    clearTimeout(loopTimer);
+    loopTimer = setTimeout(function () {
+      if (held || !heroVisible || document.hidden) return;
+      if (Date.now() - lastTouch < 12000) { scheduleLoop(4000); return; }
+      autoPlay();
+    }, ms);
+  }
+  function autoPlay() {
+    auto = true;
+    held = true;
+    key.setAttribute("aria-pressed", "true");
+    start();
+    // Иногда «отпускаем» раньше, чем договорили, — видно «Договаривайте…».
+    var early = phrase % 2 === 0 ? 3 : 0;
+    later(function () { if (auto) release(); }, WORD_MS * Math.max(2, tokens.length + 1 - early));
+  }
+
   function press() {
     if (held && !auto) return;
+    lastTouch = Date.now();
+    clearTimeout(loopTimer);
     auto = false;
     held = true;
     key.setAttribute("aria-pressed", "true");
@@ -170,15 +206,6 @@
   });
   key.setAttribute("aria-pressed", "false");
 
-  // Один показ при загрузке: «зажали», договорили, отпустили.
-  if (!calm) {
-    later(function () {
-      if (held) return;
-      auto = true;
-      held = true;
-      key.setAttribute("aria-pressed", "true");
-      start();
-      later(function () { if (auto) release(); }, WORD_MS * (tokens.length + 1));
-    }, 900);
-  }
+  // Первый показ при загрузке; дальше — по кругу, см. scheduleLoop.
+  scheduleLoop(900);
 })();

@@ -10,13 +10,22 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 <script src="demo.js" defer></script>
+<script src="motion.js" defer></script>
 </head>
 <body>
 
 <header class="hero">
   <nav class="bar" aria-label="Разделы">
     <a class="wordmark" href="./" aria-label="Гига Голос, на главную">
-      <img src="logo.svg" alt="" width="36" height="36">
+      <svg class="logo-live" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#2433C8"/>
+        <rect class="lb lb1" x="12" y="28" width="6" height="12" rx="3" fill="#FAFBFE"/>
+        <rect class="lb lb2" x="22" y="22" width="6" height="24" rx="3" fill="#FAFBFE"/>
+        <rect class="lb lb3" x="32" y="17" width="6" height="34" rx="3" fill="#FAFBFE"/>
+        <rect x="45" y="14" width="3.5" height="36" rx="1.75" fill="#FFD84A"/>
+        <rect x="41" y="14" width="11.5" height="3.5" rx="1.75" fill="#FFD84A"/>
+        <rect x="41" y="46.5" width="11.5" height="3.5" rx="1.75" fill="#FFD84A"/>
+      </svg>
       <span>Гига Голос</span>
     </a>
     <ul>
@@ -71,32 +80,32 @@
     <tbody>
       <tr>
         <td><q>э-э встреча в пятницу запятая в три точка</q></td>
-        <td>Встреча в пятницу, в три.
+        <td><span class="morph" data-said="э-э встреча в пятницу запятая в три точка">Встреча в пятницу, в три.</span>
           <small>Знаки препинания голосом, заминки убираются сами</small></td>
       </tr>
       <tr>
         <td><q>залей на гитхаб и проверь в винде</q></td>
-        <td>Залей на GitHub и проверь в Windows
+        <td><span class="morph" data-said="залей на гитхаб и проверь в винде">Залей на GitHub и проверь в Windows</span>
           <small>Словарь из трёх тысяч названий, терминов и сокращений; свои слова добавляются в настройках</small></td>
       </tr>
       <tr>
         <td><q>в общем короче мы решили что релиз в среду. Голос, сделай официальнее</q></td>
-        <td>Принято решение выпустить релиз в среду.
+        <td><span class="morph" data-said="в общем короче мы решили что релиз в среду">Принято решение выпустить релиз в среду.</span>
           <small>Мозг правит текст нейросетью, когда вы его включили</small></td>
       </tr>
       <tr>
         <td>Выделили абзац и сказали <q>сделай короче</q></td>
-        <td>Абзац заменился сокращённым
+        <td><span class="morph" data-said="выделенный абзац">Абзац заменился сокращённым</span>
           <small>Команды над выделенным текстом; Ctrl+Z вернёт как было</small></td>
       </tr>
       <tr>
         <td><q>Голос, ещё раз, попроще</q></td>
-        <td>Прошлая диктовка переписана заново
+        <td><span class="morph" data-said="прошлая диктовка">Прошлая диктовка переписана заново</span>
           <small>В течение двух минут после вставки</small></td>
       </tr>
       <tr>
         <td><q>…ой нет. Голос, отмена</q></td>
-        <td><span class="nothing">Ничего не вставилось</span></td>
+        <td><span class="morph morph-cancel" data-said="ой нет">Ничего не вставилось</span></td>
       </tr>
     </tbody>
   </table>
@@ -105,7 +114,15 @@
 <section class="how" id="how" aria-labelledby="how-title">
   <h2 id="how-title">Одна диктовка, пять шагов</h2>
   <p class="section-lead">Внизу экрана всё это время видна небольшая плашка. По ней понятно, что сейчас происходит.</p>
-  <ol class="steps">
+  <div class="steps-live" aria-hidden="true">
+    <div class="pill pill-dark" id="steps-pill" data-state="listen">
+      <span class="dot"></span>
+      <span class="pill-label" id="steps-label">Слушаю</span>
+      <span class="meter"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="steps-track"><span id="steps-fill"></span></div>
+  </div>
+  <ol class="steps" id="steps">
     <li>
       <span class="chip chip-rec">Слушаю</span>
       <h3>Вы держите клавишу</h3>
@@ -135,7 +152,13 @@
 </section>
 
 <section class="private" aria-labelledby="private-title">
-  <h2 id="private-title">Голос не уходит из компьютера</h2>
+  <div class="private-head">
+    <h2 id="private-title">Голос не уходит из компьютера</h2>
+    <div class="box" aria-hidden="true">
+      <span class="box-label">ваш компьютер</span>
+      <div class="wave" id="wave"></div>
+    </div>
+  </div>
   <div class="private-cols">
     <p>Распознавание работает без интернета: модель хранится у вас на диске. Запись не сохраняется,
       если вы сами не включили это в настройках.</p>
