@@ -197,12 +197,12 @@
   key.addEventListener("keyup", function (e) {
     if (e.key === " " || e.key === "Enter") { e.preventDefault(); release(); }
   });
-  // Настоящий правый Ctrl тоже работает, где бы ни был фокус.
+  // Настоящая F9 тоже работает, где бы ни был фокус, — как в программе.
   document.addEventListener("keydown", function (e) {
-    if (e.code === "ControlRight" && !e.repeat) press();
+    if (e.code === "F9") { e.preventDefault(); if (!e.repeat) press(); }
   });
   document.addEventListener("keyup", function (e) {
-    if (e.code === "ControlRight") release();
+    if (e.code === "F9") { e.preventDefault(); release(); }
   });
   key.setAttribute("aria-pressed", "false");
 
