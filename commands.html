@@ -9,6 +9,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="en/commands.html">
 <link rel="stylesheet" href="commands.css">
 </head>
 <body>
@@ -32,7 +33,7 @@
       <li><a href="index.html#install">Установка</a></li>
       <li><a href="index.html#faq">Вопросы</a></li>
       <li><a href="commands.html" aria-current="page">Команды</a></li>
-      <li><a href="https://github.com/UltraSasha/giga-golos">GitHub</a></li>
+      <li><a href="https://github.com/UltraSasha/giga-golos-site">GitHub</a></li>
     </ul>
   </nav>
 
@@ -253,8 +254,10 @@
     на компьютере или через сервис в сети. Команду начинают с обращения «Голос».</p>
 
   <!-- WAKE-WORD -->
-  <p class="wake-note">Сейчас программа откликается на обращение «Писарь» или «Гига Писарь»: «Писарь, отмена»,
-    «Писарь, ещё раз». Обращение «Голос», как на этой странице, появится в одной из следующих версий.</p>
+  <p class="wake-note">«Голос» — обычное слово, поэтому программа считает его обращением, только если перед ним
+    была пауза (в начале диктовки, после точки или запятой), а после идёт просьба: «переведи»,
+    «сделай», «убери». Фраза «это мой голос, послушай» командой не станет. Полное имя «Гига Голос»
+    работает всегда, а прежнее обращение «Писарь» тоже понимается.</p>
   <!-- /WAKE-WORD -->
 
   <table class="pairs brain">
@@ -364,6 +367,12 @@
       лицензия MIT, © 2026 giga-pisar contributors.
       Распознавание речи — модель GigaAM от SberDevices, лицензия MIT.
       Шрифты Golos Text и Unbounded, лицензия SIL OFL.</p>
+    <ul class="foot-links">
+      <li><a href="changelog.html">Что нового</a></li>
+      <li><a href="commands.html">Голосовые команды</a></li>
+      <li><a href="https://github.com/UltraSasha/giga-golos-site/issues/new">Сообщить об ошибке</a></li>
+      <li><a href="en/">English</a></li>
+    </ul>
   </div>
 </footer>
 

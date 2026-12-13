@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice commands — Giga Golos</title>
+<meta name="description" content="Giga Golos cheat sheet: which Russian words become punctuation, what gets removed on its own, and which commands the Brain understands.">
+<meta name="theme-color" content="#2433C8">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="ru" href="../commands.html">
+<link rel="alternate" hreflang="en" href="commands.html">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../commands.css">
+<style>
+  /* English version: only what differs from the Russian page */
+  q:lang(ru) { quotes: "«" "»" "„" "“"; }
+  .en { display: block; margin-top: 0.2rem; font-size: var(--s-1); font-weight: 400; color: var(--muted); }
+  .labels .gloss { margin-left: 0.6rem; font-size: var(--s-1); color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="hero page-head">
+  <nav class="bar" aria-label="Sections">
+    <a class="wordmark" href="./" aria-label="Giga Golos, home">
+      <svg class="logo-live" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#2433C8"/>
+        <rect x="12" y="28" width="6" height="12" rx="3" fill="#FAFBFE"/>
+        <rect x="22" y="22" width="6" height="24" rx="3" fill="#FAFBFE"/>
+        <rect x="32" y="17" width="6" height="34" rx="3" fill="#FAFBFE"/>
+        <rect x="45" y="14" width="3.5" height="36" rx="1.75" fill="#FFD84A"/>
+        <rect x="41" y="14" width="11.5" height="3.5" rx="1.75" fill="#FFD84A"/>
+        <rect x="41" y="46.5" width="11.5" height="3.5" rx="1.75" fill="#FFD84A"/>
+      </svg>
+      <span>Giga Golos</span>
+    </a>
+    <ul>
+      <li><a href="index.html#how">How it works</a></li>
+      <li><a href="index.html#install">Install</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="commands.html" aria-current="page">Commands</a></li>
+      <li><a href="https://github.com/UltraSasha/giga-golos">GitHub</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-head-copy">
+    <h1>Voice commands</h1>
+    <p class="lead">What to say to get a punctuation mark, start a new line or have the Brain rewrite your text.
+      Giga Golos understands Russian, so the commands are Russian words; translations are given next to them.
+      Punctuation works right after you install the app; for the Brain’s commands, turn the Brain on first.</p>
+  </div>
+</header>
+
+<main>
+
+<section class="cmd-section" id="punctuation" aria-labelledby="punct-title">
+  <h2 id="punct-title">Punctuation</h2>
+  <p class="section-lead">Say the name of the mark as a separate word where you want it. You don’t need the Brain for this.
+    The switch in settings is called <q lang="ru">Голосовые знаки препинания</q> (Spoken punctuation) and it’s on by default.</p>
+  <p class="need-row"><span class="need need-no">No Brain needed</span></p>
+
+  <h3 class="table-title">Marks</h3>
+  <table class="pairs signs">
+    <thead>
+      <tr><th scope="col">Say</th><th scope="col">Mark</th><th scope="col">Example</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><q lang="ru">запятая</q><span class="en">comma</span></td>
+        <td class="glyph-cell"><span class="glyph">,</span></td>
+        <td lang="ru"><q>Привет запятая как дела</q><span class="out">Привет, как дела</span></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">точка</q><span class="en">period</span></td>
+        <td class="glyph-cell"><span class="glyph">.</span></td>
+        <td lang="ru"><q>Привет точка как дела</q><span class="out">Привет. Как дела</span></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">точка с запятой</q><span class="en">semicolon</span></td>
+        <td class="glyph-cell"><span class="glyph">;</span></td>
+        <td lang="ru"><q>Первое точка с запятой второе</q><span class="out">Первое; второе</span></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">двоеточие</q><span class="en">colon</span></td>
+        <td class="glyph-cell"><span class="glyph">:</span></td>
+        <td lang="ru"><q>Итак двоеточие первое</q><span class="out">Итак: первое</span></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">вопросительный знак</q><span class="en">question mark</span></td>
+        <td class="glyph-cell"><span class="glyph">?</span></td>
+        <td lang="ru"><q>Ты придёшь вопросительный знак</q><span class="out">Ты придёшь?</span></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">восклицательный знак</q><span class="en">exclamation mark</span></td>
+        <td class="glyph-cell"><span class="glyph">!</span></td>
+        <td lang="ru"><q>Ура восклицательный знак мы победили</q><span class="out">Ура! Мы победили</span></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">многоточие</q> or <q lang="ru">три точки</q><span class="en">ellipsis, or “three dots”</span></td>
+        <td class="glyph-cell"><span class="glyph">…</span></td>
+        <td lang="ru"><q>Ну многоточие не знаю</q><span class="out">Ну… Не знаю</span></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">тире</q><span class="en">dash</span></td>
+        <td class="glyph-cell"><span class="glyph">—</span></td>
+        <td lang="ru"><q>Он пришёл тире и сказал</q><span class="out">Он пришёл — и сказал</span></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">дефис</q><span class="en">hyphen</span></td>
+        <td class="glyph-cell"><span class="glyph">-</span></td>
+        <td lang="ru"><q>Кто дефис то</q><span class="out">Кто-то</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">After a period, a question mark, an exclamation mark or an ellipsis, the next word
+    starts with a capital letter.</p>
+
+  <h3 class="table-title">Lines and paragraphs</h3>
+  <table class="pairs signs">
+    <thead>
+      <tr><th scope="col">Say</th><th scope="col">What you get</th><th scope="col">Example</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><q lang="ru">новая строка</q>, <q lang="ru">с новой строки</q> or <q lang="ru">перенос строки</q><span class="en">new line, from a new line, line break</span></td>
+        <td class="glyph-cell"><span class="glyph glyph-word">line break</span></td>
+        <td lang="ru"><q>Купить хлеб новая строка молоко</q><span class="out">Купить хлеб<br>Молоко</span></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">новый абзац</q> or <q lang="ru">с нового абзаца</q><span class="en">new paragraph, from a new paragraph</span></td>
+        <td class="glyph-cell"><span class="glyph glyph-word">blank line</span></td>
+        <td lang="ru"><q>Раз с нового абзаца два</q><span class="out">Раз<br><br>Два</span></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">абзац</q>, only as a sentence of its own<span class="en">paragraph</span></td>
+        <td class="glyph-cell"><span class="glyph glyph-word">blank line</span></td>
+        <td lang="ru"><q>Раз. Абзац. Два</q><span class="out">Раз.<br><br>Два</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Two “new lines” in a row also give you a blank line. A new line always starts with a capital letter.</p>
+
+  <h3 class="table-title">Brackets and quotes</h3>
+  <table class="pairs signs">
+    <thead>
+      <tr><th scope="col">Say</th><th scope="col">Mark</th><th scope="col">Example</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><q lang="ru">открыть скобку</q> or <q lang="ru">открой скобку</q>, then <q lang="ru">закрыть скобку</q> or <q lang="ru">закрой скобку</q><span class="en">open bracket … close bracket</span></td>
+        <td class="glyph-cell"><span class="glyph">( )</span></td>
+        <td lang="ru"><q>Текст открыть скобку пояснение закрыть скобку дальше</q><span class="out">Текст (пояснение) дальше</span></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">открыть кавычки</q> or <q lang="ru">открой кавычки</q>, then <q lang="ru">закрыть кавычки</q> or <q lang="ru">закрой кавычки</q><span class="en">open quotes … close quotes</span></td>
+        <td class="glyph-cell"><span class="glyph">« »</span></td>
+        <td lang="ru"><q>Он сказал открыть кавычки привет закрыть кавычки и ушёл</q><span class="out">Он сказал «привет» и ушёл</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="table-title">When a word stays a word</h3>
+  <p class="section-lead">A mark goes in only when the word is clearly meant as a command. If there’s any doubt, the word stays as you said it:
+    an extra mark would spoil the text more than a missing one.</p>
+  <table class="pairs keep">
+    <thead>
+      <tr><th scope="col">You said</th><th scope="col">Why it’s not a mark</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><q lang="ru">Поставь запятую в конце</q>, <q lang="ru">Здесь без запятой</q>
+          <span class="en">“Put a comma at the end”, “No comma here”</span></td>
+        <td>Only the mark’s name in its basic form is a command: <q lang="ru">запятая</q>, not <q lang="ru">запятую</q> or <q lang="ru">запятой</q> (the forms Russian grammar uses inside a sentence)</td>
+      </tr>
+      <tr>
+        <td><q lang="ru">Слово запятая пишется так</q>, <q lang="ru">Эта точка на карте</q>, <q lang="ru">Он попал в точку</q>
+          <span class="en">“The word ‘comma’ is spelled like this”, “This point on the map”, “He hit the nail on the head”</span></td>
+        <td>The name comes after a preposition or a word like <q lang="ru">слово</q> (word), <q lang="ru">знак</q> (mark), <q lang="ru">эта</q> (this), <q lang="ru">последняя</q> (last)</td>
+      </tr>
+      <tr>
+        <td><q lang="ru">Это моя точка зрения</q>, <q lang="ru">Точка доступа не отвечает</q>, <q lang="ru">сайт example точка ру</q>
+          <span class="en">“That’s my point of view”, “The access point isn’t responding”, “the site example dot ru”</span></td>
+        <td>Set phrases with <span lang="ru">«точка»</span>: point of view, access point, reference point, boiling point, entry point, exit point; dot ru, dot com, dot net</td>
+      </tr>
+      <tr>
+        <td><q lang="ru">Всё решено, и точка.</q>
+          <span class="en">“It’s decided, period.”</span></td>
+        <td>After <q lang="ru">и</q> (and) it’s emphasis, not the end of a sentence</td>
+      </tr>
+      <tr>
+        <td><q lang="ru">слово „запятая“ пишется так</q>
+          <span class="en">the word “comma” in quotation marks</span></td>
+        <td>A mark’s name in quotation marks means you’re talking about the word itself</td>
+      </tr>
+      <tr>
+        <td><q lang="ru">Это абзац текста</q>
+          <span class="en">“This is a paragraph of text”</span></td>
+        <td>A single <q lang="ru">абзац</q> in the middle of a sentence doesn’t count as a command</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="cmd-section" id="cleanup" aria-labelledby="cleanup-title">
+  <h2 id="cleanup-title">What gets removed on its own</h2>
+  <p class="section-lead">This happens on your computer, without the Brain or any neural network, before the text is pasted.</p>
+  <p class="need-row"><span class="need need-no">No Brain needed</span></p>
+
+  <table class="pairs">
+    <thead>
+      <tr><th scope="col">You said</th><th scope="col">You get</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><q lang="ru">Купи хлеб, э-э, м-м, молоко</q></td>
+        <td><span lang="ru">Купи хлеб, молоко</span>
+          <small>Hesitation sounds like <span lang="ru">«э-э», «эээ», «эм», «а-а», «м-м», «ммм»</span> are removed along with the extra comma.
+            The switch is <span class="nw" lang="ru">«Убирать „э-э“, „м-м“»</span> (Remove “uh”, “um”), on by default</small></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">А я думаю, что да. Длина 5 мм.</q></td>
+        <td><span lang="ru">А я думаю, что да. Длина 5 мм.</span>
+          <small>A lone <span lang="ru">«а»</span> (“and/but”), <span lang="ru">«мм»</span> meaning millimeters, and a sound in quotation marks (<span lang="ru">«Скажи „э-э“ вслух»</span>) stay</small></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">если я ничего не говорю — тишина да</q></td>
+        <td><span lang="ru">если я ничего не говорю, тишина да</span>
+          <small>An em dash added by speech recognition turns into a comma between words and disappears
+            at the start or end; <span class="nw">“5—10”</span> becomes <span class="nw">“5-10”</span>. Always on</small></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">Привет, запятая. Как дела</q></td>
+        <td><span lang="ru">Привет, как дела</span>
+          <small>Marks that recognition put around a spoken mark are dropped: the one you said wins</small></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Filler words like <span lang="ru">«ну», «вот», «короче», «типа»</span> (“well”, “so”, “basically”, “like”) stay without the Brain: only it can tell which ones are actually filler.</p>
+
+  <h3 class="table-title">Optional settings</h3>
+  <table class="pairs">
+    <thead>
+      <tr><th scope="col">Setting</th><th scope="col">What it does</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Simple syntax
+          <small><span lang="ru">«Простой синтаксис»</span>, off by default</small></td>
+        <td>A single sentence, chat style: <span lang="ru">«Привет, как дела.»</span> is pasted as <span lang="ru">«привет, как дела»</span>
+          <small>Question and exclamation marks stay. Several sentences, or text with line breaks, are left alone.
+            An abbreviation at the start keeps its capitals: <span lang="ru">«API работает»</span></small></td>
+      </tr>
+      <tr>
+        <td>Mark at the end of a dictation
+          <small><span lang="ru">«Знак в конце диктовки»</span>, up to three characters, empty by default</small></td>
+        <td>Your own mark at the end of every dictation, for example “;”: <span lang="ru">«Проверь тесты.»</span> becomes <span lang="ru">«Проверь тесты;»</span>
+          <small>A final period makes way for it; “?”, “!” and an ellipsis stay</small></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Neither setting touches what the Brain returns for a command or for selected text.</p>
+</section>
+
+<section class="cmd-section" id="brain" aria-labelledby="brain-title">
+  <h2 id="brain-title">Commands for the Brain</h2>
+  <p class="section-lead">The Brain (<span lang="ru">«Мозг»</span> in the app) is a neural network that rewrites text when you ask it to. It’s optional:
+    it can run on your computer or through an online service. Start a command by addressing the app: <q lang="ru">Голос</q> (“Golos”, which means “voice”).</p>
+
+  <!-- WAKE-WORD -->
+  <p class="wake-note"><q lang="ru">Голос</q> is also an everyday word, so the app only takes it as a wake word
+    when it comes after a pause (at the start of a dictation, or after a period or comma) and is followed by a request
+    such as <q lang="ru">переведи</q>, <q lang="ru">сделай</q>, <q lang="ru">убери</q> (translate, make, remove).
+    A phrase like <q lang="ru">это мой голос, послушай</q> (“this is my voice, listen”) won’t become a command.
+    The full name <q lang="ru">Гига Голос</q> always works, and the old wake word <q lang="ru">Писарь</q> is still understood.</p>
+  <!-- /WAKE-WORD -->
+
+  <table class="pairs brain">
+    <thead>
+      <tr><th scope="col">Say</th><th scope="col">What happens</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><q lang="ru">…ой нет. Голос, отмена</q>
+          <span class="en">“…oh no. Golos, cancel”</span>
+          <small>Or <span lang="ru">«отмени», «отменить», «отбой»</span></small></td>
+        <td><span class="need need-no">No Brain needed</span>
+          The dictation is thrown away and nothing is pasted
+          <small>Only at the very end of a dictation. The pill says <span lang="ru">«Отменено, ничего не вставил»</span> (Canceled, nothing pasted)</small></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">Созвон в пять. Голос, переведи на английский</q>
+          <span class="en">“Call at five. Golos, translate into English”</span></td>
+        <td><span class="need">Needs the Brain</span>
+          The Brain applies the command to what you said before addressing it and pastes the result
+          <small>The command is everything after the last <span lang="ru">«Голос»</span>. If you said nothing before it,
+            there’s no command. If the Brain fails, what you said is pasted without the command</small></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">Голос, ещё раз</q>
+          <span class="en">“Golos, once more”</span>
+          <small>Or <span lang="ru">«переделай», «переделать», «заново», «снова»</span> (redo, again)</small></td>
+        <td><span class="need">Needs the Brain</span>
+          Your last dictation is erased and the Brain cleans it up again
+          <small>As a separate dictation, within two minutes after the text is pasted. After an edit of
+            selected text, there’s nothing to redo</small></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">Голос, ещё раз, сделай официальнее</q>
+          <span class="en">“Golos, once more, make it more formal”</span></td>
+        <td><span class="need">Needs the Brain</span>
+          Your last dictation is rewritten according to the new command
+          <small>The Brain works from what you said, not from what came out the first time</small></td>
+      </tr>
+      <tr>
+        <td>You select text and say <q lang="ru">сделай короче</q>
+          <span class="en">“make it shorter”</span>
+          <small>No need to say <span lang="ru">«Голос»</span> here</small></td>
+        <td><span class="need">Needs the Brain</span>
+          Everything you say is treated as the command, and the Brain’s answer replaces the selection
+          <small>The selection has to be fresh: no more than 30 seconds old when you press the key.
+            To undo, press Ctrl+Z. If the Brain fails, the selected text is left as it was.
+            The switch is <span lang="ru">«Команды над выделенным текстом»</span> (Commands on selected text), on by default</small></td>
+      </tr>
+      <tr>
+        <td>You just dictate
+          <small>With <span lang="ru">«Править каждую диктовку»</span> (Edit every dictation) turned on</small></td>
+        <td><span class="need">Needs the Brain</span>
+          The Brain edits every dictation: drops filler words and repetitions, fixes punctuation
+          <small>Off by default. Dictations shorter than 12 words are pasted unedited
+            while <span lang="ru">«Не править короткие»</span> (Don’t edit short ones) is on</small></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="table-title">What the pill says while the Brain works</h3>
+  <table class="pairs labels">
+    <thead>
+      <tr><th scope="col">The command contains</th><th scope="col">Pill</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><q lang="ru">переведи</q>, <q lang="ru">английский</q><span class="en">translate, English</span></td><td><span class="chip" lang="ru">Перевожу…</span><span class="gloss">Translating…</span></td></tr>
+      <tr><td><q lang="ru">сократи</q>, <q lang="ru">короче</q><span class="en">shorten, shorter</span></td><td><span class="chip" lang="ru">Сокращаю…</span><span class="gloss">Shortening…</span></td></tr>
+      <tr><td><q lang="ru">сгладь</q>, <q lang="ru">мягче</q>, <q lang="ru">вежливее</q><span class="en">smooth out, softer, more polite</span></td><td><span class="chip" lang="ru">Сглаживаю…</span><span class="gloss">Smoothing…</span></td></tr>
+      <tr><td><q lang="ru">исправь</q>, <q lang="ru">ошибки</q><span class="en">fix, mistakes</span></td><td><span class="chip" lang="ru">Исправляю…</span><span class="gloss">Fixing…</span></td></tr>
+      <tr><td>Any other command, and editing every dictation</td><td><span class="chip" lang="ru">Причёсываю…</span><span class="gloss">Tidying up…</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="cmd-section tips" id="tips" aria-labelledby="tips-title">
+  <h2 id="tips-title">Tips</h2>
+  <ul class="tip-list">
+    <li>
+      <h3>Say the mark, don’t talk about it</h3>
+      <p><span lang="ru">«Запятая»</span> works, but <span lang="ru">«поставь запятую»</span> (put a comma) and <span lang="ru">«без запятой»</span> (without a comma)
+        stay as words. Same with a preposition before the name: <span lang="ru">«в точку»</span> isn’t a period.</p>
+    </li>
+    <li>
+      <h3>Two words make a safer paragraph</h3>
+      <p>A single <span lang="ru">«абзац»</span> only works as a sentence of its own. In the middle of speech, say
+        <span lang="ru">«новый абзац»</span> or <span lang="ru">«с нового абзаца»</span>.</p>
+    </li>
+    <li>
+      <h3>Address the app at the end</h3>
+      <p>Text first, then <span lang="ru">«Голос, …»</span> and the command. If the word <span lang="ru">«голос»</span> also comes up in your text,
+        the command is whatever follows the last one.</p>
+    </li>
+    <li>
+      <h3>Say nothing after “cancel”</h3>
+      <p>Canceling only works if <span lang="ru">«отмена»</span> is the last thing you say. If you keep talking after it, nothing is canceled.</p>
+    </li>
+    <li>
+      <h3>Don’t touch the text before “once more”</h3>
+      <p>The app erases exactly as many characters as it pasted and writes the new version in their place.
+        If the cursor has moved, it will erase the wrong thing.</p>
+    </li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <p class="foot-mark"><img src="../logo.svg" alt="" width="28" height="28"> Giga Golos</p>
+    <p>Based on <a href="https://github.com/moznoazachem/giga-pisar-cli">Giga Pisar</a>,
+      MIT license, © 2026 giga-pisar contributors.
+      Speech recognition: the GigaAM model by SberDevices, MIT license.
+      Fonts: Golos Text and Unbounded, SIL OFL.</p>
+    <ul class="foot-links">
+      <li><a href="changelog.html">What’s new</a></li>
+      <li><a href="commands.html">Voice commands</a></li>
+      <li><a href="https://github.com/UltraSasha/giga-golos-site/issues/new">Report a bug</a></li>
+      <li><a href="../" hreflang="ru" lang="ru">Русский</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

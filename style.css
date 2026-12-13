@@ -399,7 +399,7 @@ details p { padding: 0 0 1.2rem; color: var(--muted); max-width: 62ch; }
   .steps li::before { position: absolute; left: 0; top: 0; margin: 0; }
   .steps li::after { display: none; }
   .steps p { max-width: 52ch; }
-  .install-steps { grid-template-columns: 1fr; }
+  .install-steps { grid-template-columns: minmax(0, 1fr); }
   .private-cols { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
