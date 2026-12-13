@@ -450,3 +450,20 @@ details p { padding: 0 0 1.2rem; color: var(--muted); max-width: 62ch; }
 .lost h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; }
 .lost p { color: #DCE1FF; max-width: 30rem; }
 .lost .key { cursor: default; }
+
+/* ── как это выглядит: окна программы */
+.looks-grid { margin-top: 2.5rem; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-areas: "main history" "main dict" "pills dict"; gap: 2rem 2.5rem; align-items: start; }
+.look { margin: 0; }
+.look img { display: block; width: 100%; height: auto; border-radius: 12px;
+  box-shadow: 0 22px 44px -22px rgba(6, 10, 60, 0.45); }
+.look figcaption { margin-top: 0.7rem; font-size: var(--s-1); color: var(--muted); }
+.look-main { grid-area: main; }
+.look-history { grid-area: history; }
+.look-dict { grid-area: dict; }
+.look-pills { grid-area: pills; display: grid; gap: 0.9rem; justify-items: start; }
+.look-pills img { width: auto; max-width: 100%; height: 88px; box-shadow: none; border-radius: 0; }
+@media (max-width: 900px) {
+  .looks-grid { grid-template-columns: 1fr; grid-template-areas: "main" "pills" "history" "dict"; }
+  .look-main { max-width: 26rem; }
+}

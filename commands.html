@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Голосовые команды — Гига Голос</title>
+<meta name="description" content="Шпаргалка Гига Голоса: какие слова становятся знаками препинания, что убирается само и какие команды понимает Мозг.">
+<meta name="theme-color" content="#2433C8">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="commands.css">
+</head>
+<body>
+
+<header class="hero page-head">
+  <nav class="bar" aria-label="Разделы">
+    <a class="wordmark" href="./" aria-label="Гига Голос, на главную">
+      <svg class="logo-live" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#2433C8"/>
+        <rect x="12" y="28" width="6" height="12" rx="3" fill="#FAFBFE"/>
+        <rect x="22" y="22" width="6" height="24" rx="3" fill="#FAFBFE"/>
+        <rect x="32" y="17" width="6" height="34" rx="3" fill="#FAFBFE"/>
+        <rect x="45" y="14" width="3.5" height="36" rx="1.75" fill="#FFD84A"/>
+        <rect x="41" y="14" width="11.5" height="3.5" rx="1.75" fill="#FFD84A"/>
+        <rect x="41" y="46.5" width="11.5" height="3.5" rx="1.75" fill="#FFD84A"/>
+      </svg>
+      <span>Гига Голос</span>
+    </a>
+    <ul>
+      <li><a href="index.html#how">Как это работает</a></li>
+      <li><a href="index.html#install">Установка</a></li>
+      <li><a href="index.html#faq">Вопросы</a></li>
+      <li><a href="commands.html" aria-current="page">Команды</a></li>
+      <li><a href="https://github.com/UltraSasha/giga-golos">GitHub</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-head-copy">
+    <h1>Голосовые команды</h1>
+    <p class="lead">Что сказать, чтобы появился знак, началась новая строка или Мозг переписал текст.
+      Знаки препинания работают сразу после установки, а для команд Мозгу его нужно включить.</p>
+  </div>
+</header>
+
+<main>
+
+<section class="cmd-section" id="punctuation" aria-labelledby="punct-title">
+  <h2 id="punct-title">Знаки препинания</h2>
+  <p class="section-lead">Назовите знак отдельным словом там, где он нужен. Мозг для этого не нужен.
+    Переключатель в настройках называется «Голосовые знаки препинания», по умолчанию он включён.</p>
+  <p class="need-row"><span class="need need-no">Без Мозга</span></p>
+
+  <h3 class="table-title">Знаки</h3>
+  <table class="pairs signs">
+    <thead>
+      <tr><th scope="col">Скажите</th><th scope="col">Знак</th><th scope="col">Например</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><q>запятая</q></td>
+        <td class="glyph-cell"><span class="glyph">,</span></td>
+        <td><q>Привет запятая как дела</q><span class="out">Привет, как дела</span></td>
+      </tr>
+      <tr>
+        <td><q>точка</q></td>
+        <td class="glyph-cell"><span class="glyph">.</span></td>
+        <td><q>Привет точка как дела</q><span class="out">Привет. Как дела</span></td>
+      </tr>
+      <tr>
+        <td><q>точка с запятой</q></td>
+        <td class="glyph-cell"><span class="glyph">;</span></td>
+        <td><q>Первое точка с запятой второе</q><span class="out">Первое; второе</span></td>
+      </tr>
+      <tr>
+        <td><q>двоеточие</q></td>
+        <td class="glyph-cell"><span class="glyph">:</span></td>
+        <td><q>Итак двоеточие первое</q><span class="out">Итак: первое</span></td>
+      </tr>
+      <tr>
+        <td><q>вопросительный знак</q></td>
+        <td class="glyph-cell"><span class="glyph">?</span></td>
+        <td><q>Ты придёшь вопросительный знак</q><span class="out">Ты придёшь?</span></td>
+      </tr>
+      <tr>
+        <td><q>восклицательный знак</q></td>
+        <td class="glyph-cell"><span class="glyph">!</span></td>
+        <td><q>Ура восклицательный знак мы победили</q><span class="out">Ура! Мы победили</span></td>
+      </tr>
+      <tr>
+        <td><q>многоточие</q> или <q>три точки</q></td>
+        <td class="glyph-cell"><span class="glyph">…</span></td>
+        <td><q>Ну многоточие не знаю</q><span class="out">Ну… Не знаю</span></td>
+      </tr>
+      <tr>
+        <td><q>тире</q></td>
+        <td class="glyph-cell"><span class="glyph">—</span></td>
+        <td><q>Он пришёл тире и сказал</q><span class="out">Он пришёл — и сказал</span></td>
+      </tr>
+      <tr>
+        <td><q>дефис</q></td>
+        <td class="glyph-cell"><span class="glyph">-</span></td>
+        <td><q>Кто дефис то</q><span class="out">Кто-то</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">После точки, вопросительного и восклицательного знака и многоточия следующее слово
+    начнётся с заглавной буквы.</p>
+
+  <h3 class="table-title">Строки и абзацы</h3>
+  <table class="pairs signs">
+    <thead>
+      <tr><th scope="col">Скажите</th><th scope="col">Что появится</th><th scope="col">Например</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><q>новая строка</q>, <q>с новой строки</q> или <q>перенос строки</q></td>
+        <td class="glyph-cell"><span class="glyph glyph-word">перенос строки</span></td>
+        <td><q>Купить хлеб новая строка молоко</q><span class="out">Купить хлеб<br>Молоко</span></td>
+      </tr>
+      <tr>
+        <td><q>новый абзац</q> или <q>с нового абзаца</q></td>
+        <td class="glyph-cell"><span class="glyph glyph-word">пустая строка</span></td>
+        <td><q>Раз с нового абзаца два</q><span class="out">Раз<br><br>Два</span></td>
+      </tr>
+      <tr>
+        <td><q>абзац</q>, только отдельной фразой</td>
+        <td class="glyph-cell"><span class="glyph glyph-word">пустая строка</span></td>
+        <td><q>Раз. Абзац. Два</q><span class="out">Раз.<br><br>Два</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Две «новые строки» подряд тоже дают пустую строку. Новая строка всегда начинается с заглавной.</p>
+
+  <h3 class="table-title">Скобки и кавычки</h3>
+  <table class="pairs signs">
+    <thead>
+      <tr><th scope="col">Скажите</th><th scope="col">Знак</th><th scope="col">Например</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><q>открыть скобку</q> или <q>открой скобку</q>, затем <q>закрыть скобку</q> или <q>закрой скобку</q></td>
+        <td class="glyph-cell"><span class="glyph">( )</span></td>
+        <td><q>Текст открыть скобку пояснение закрыть скобку дальше</q><span class="out">Текст (пояснение) дальше</span></td>
+      </tr>
+      <tr>
+        <td><q>открыть кавычки</q> или <q>открой кавычки</q>, затем <q>закрыть кавычки</q> или <q>закрой кавычки</q></td>
+        <td class="glyph-cell"><span class="glyph">« »</span></td>
+        <td><q>Он сказал открыть кавычки привет закрыть кавычки и ушёл</q><span class="out">Он сказал «привет» и ушёл</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="table-title">Когда слово остаётся словом</h3>
+  <p class="section-lead">Знак ставится, только если по смыслу это команда. Если сомнение есть, слово остаётся как сказано:
+    лишний знак испортил бы текст сильнее, чем пропущенный.</p>
+  <table class="pairs keep">
+    <thead>
+      <tr><th scope="col">Сказали</th><th scope="col">Почему не знак</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><q>Поставь запятую в конце</q>, <q>Здесь без запятой</q></td>
+        <td>Команда — только название знака как есть: <q>запятая</q>, а не <q>запятую</q> или <q>запятой</q></td>
+      </tr>
+      <tr>
+        <td><q>Слово запятая пишется так</q>, <q>Эта точка на карте</q>, <q>Он попал в точку</q></td>
+        <td>Перед названием стоит предлог или слово вроде <q>слово</q>, <q>знак</q>, <q>эта</q>, <q>последняя</q></td>
+      </tr>
+      <tr>
+        <td><q>Это моя точка зрения</q>, <q>Точка доступа не отвечает</q>, <q>сайт example точка ру</q></td>
+        <td>Устойчивые сочетания: точка зрения, доступа, отсчёта, кипения, входа, выхода; точка ру, ком, net</td>
+      </tr>
+      <tr>
+        <td><q>Всё решено, и точка.</q></td>
+        <td>После <q>и</q> это нажим, а не конец фразы</td>
+      </tr>
+      <tr>
+        <td><q>слово „запятая“ пишется так</q></td>
+        <td>Название знака в кавычках — разговор о самом слове</td>
+      </tr>
+      <tr>
+        <td><q>Это абзац текста</q></td>
+        <td>Одно слово <q>абзац</q> посреди фразы не считается командой</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="cmd-section" id="cleanup" aria-labelledby="cleanup-title">
+  <h2 id="cleanup-title">Что убирается само</h2>
+  <p class="section-lead">Это делается на компьютере, без Мозга и без нейросети, до того как текст вставится.</p>
+  <p class="need-row"><span class="need need-no">Без Мозга</span></p>
+
+  <table class="pairs">
+    <thead>
+      <tr><th scope="col">Сказали</th><th scope="col">В тексте</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><q>Купи хлеб, э-э, м-м, молоко</q></td>
+        <td>Купи хлеб, молоко
+          <small>Звуки раздумья: «э-э», «эээ», «эм», «а-а», «м-м», «ммм» — вместе с лишней запятой.
+            Переключатель <span class="nw">«Убирать „э-э“, „м-м“»</span>, по умолчанию включён</small></td>
+      </tr>
+      <tr>
+        <td><q>А я думаю, что да. Длина 5 мм.</q></td>
+        <td>А я думаю, что да. Длина 5 мм.
+          <small>Одинокое «а», «мм» в значении миллиметров и звук в кавычках («Скажи „э-э“ вслух») остаются</small></td>
+      </tr>
+      <tr>
+        <td><q>если я ничего не говорю — тишина да</q></td>
+        <td>если я ничего не говорю, тишина да
+          <small>Длинное тире, которое поставило распознавание: между словами становится запятой,
+            в начале и в конце пропадает, а <span class="nw">«5—10»</span> становится <span class="nw">«5-10»</span>. Работает всегда</small></td>
+      </tr>
+      <tr>
+        <td><q>Привет, запятая. Как дела</q></td>
+        <td>Привет, как дела
+          <small>Знаки, которые распознавание поставило вокруг названного знака: названный главнее</small></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">«Ну», «вот», «короче», «типа» без Мозга остаются: что из них лишнее, решает только он.</p>
+
+  <h3 class="table-title">Можно включить в настройках</h3>
+  <table class="pairs">
+    <thead>
+      <tr><th scope="col">Настройка</th><th scope="col">Что делает</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Простой синтаксис
+          <small>По умолчанию выключен</small></td>
+        <td>Одна фраза, как в чате: «Привет, как дела.» вставится как «привет, как дела»
+          <small>Вопрос и восклицание остаются. Несколько фраз и текст с переносами не трогаются.
+            Аббревиатура в начале остаётся заглавной: «API работает»</small></td>
+      </tr>
+      <tr>
+        <td>Знак в конце диктовки
+          <small>До трёх символов, по умолчанию пусто</small></td>
+        <td>Свой знак в конце каждой диктовки, например «;»: «Проверь тесты.» станет «Проверь тесты;»
+          <small>Точка в конце уступает ему место, а «?», «!» и многоточие остаются</small></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Обе настройки не трогают то, что вернул Мозг по команде или над выделенным текстом.</p>
+</section>
+
+<section class="cmd-section" id="brain" aria-labelledby="brain-title">
+  <h2 id="brain-title">Команды Мозгу</h2>
+  <p class="section-lead">Мозг — нейросеть, которая переписывает текст по вашей просьбе. Он включается по желанию:
+    на компьютере или через сервис в сети. Команду начинают с обращения «Голос».</p>
+
+  <!-- WAKE-WORD -->
+  <p class="wake-note">Сейчас программа откликается на обращение «Писарь» или «Гига Писарь»: «Писарь, отмена»,
+    «Писарь, ещё раз». Обращение «Голос», как на этой странице, появится в одной из следующих версий.</p>
+  <!-- /WAKE-WORD -->
+
+  <table class="pairs brain">
+    <thead>
+      <tr><th scope="col">Скажите</th><th scope="col">Что произойдёт</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><q>…ой нет. Голос, отмена</q>
+          <small>Или «отмени», «отменить», «отбой»</small></td>
+        <td><span class="need need-no">Без Мозга</span>
+          Диктовка выбрасывается, ничего не вставляется
+          <small>Только в самом конце диктовки. Плашка напишет «Отменено, ничего не вставил»</small></td>
+      </tr>
+      <tr>
+        <td><q>Созвон в пять. Голос, переведи на английский</q></td>
+        <td><span class="need">Нужен Мозг</span>
+          Мозг выполнит команду над тем, что сказано до обращения, и вставит результат
+          <small>Команда — всё после последнего «Голос». Если до обращения ничего не сказано,
+            команды нет. Если Мозг не справился, вставится сказанное без команды</small></td>
+      </tr>
+      <tr>
+        <td><q>Голос, ещё раз</q>
+          <small>Или «переделай», «переделать», «заново», «снова»</small></td>
+        <td><span class="need">Нужен Мозг</span>
+          Прошлая диктовка стирается, и Мозг заново приводит её в порядок
+          <small>Отдельной диктовкой, в течение двух минут после вставки. После правки выделенного
+            текста переделывать нечего</small></td>
+      </tr>
+      <tr>
+        <td><q>Голос, ещё раз, сделай официальнее</q></td>
+        <td><span class="need">Нужен Мозг</span>
+          Прошлая диктовка переписывается по новой команде
+          <small>Мозг берёт то, что вы сказали, а не то, что получилось в первый раз</small></td>
+      </tr>
+      <tr>
+        <td>Выделили текст и сказали <q>сделай короче</q>
+          <small>Обращение здесь можно не говорить</small></td>
+        <td><span class="need">Нужен Мозг</span>
+          Вся сказанная фраза считается командой, ответ Мозга заменяет выделенное
+          <small>Выделение должно быть свежим: не старше 30 секунд к моменту нажатия клавиши.
+            Вернуть как было: Ctrl+Z. Если Мозг не справился, выделенный текст не трогается.
+            Переключатель «Команды над выделенным текстом», по умолчанию включён</small></td>
+      </tr>
+      <tr>
+        <td>Просто диктуете
+          <small>При включённой настройке «Править каждую диктовку»</small></td>
+        <td><span class="need">Нужен Мозг</span>
+          Мозг поправит каждую диктовку: уберёт паразитов и повторы, расставит знаки
+          <small>По умолчанию выключено. Диктовки короче 12 слов вставляются без правки,
+            пока включено «Не править короткие»</small></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="table-title">Что пишет плашка, пока Мозг работает</h3>
+  <table class="pairs labels">
+    <thead>
+      <tr><th scope="col">В команде есть</th><th scope="col">Плашка</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><q>переведи</q>, <q>английский</q></td><td><span class="chip">Перевожу…</span></td></tr>
+      <tr><td><q>сократи</q>, <q>короче</q></td><td><span class="chip">Сокращаю…</span></td></tr>
+      <tr><td><q>сгладь</q>, <q>мягче</q>, <q>вежливее</q></td><td><span class="chip">Сглаживаю…</span></td></tr>
+      <tr><td><q>исправь</q>, <q>ошибки</q></td><td><span class="chip">Исправляю…</span></td></tr>
+      <tr><td>Любая другая команда и правка каждой диктовки</td><td><span class="chip">Причёсываю…</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="cmd-section tips" id="tips" aria-labelledby="tips-title">
+  <h2 id="tips-title">Советы</h2>
+  <ul class="tip-list">
+    <li>
+      <h3>Называйте знак, а не говорите о нём</h3>
+      <p>«Запятая» сработает, а «поставь запятую» и «без запятой» останутся словами. Так же с предлогом перед
+        названием: «в точку» — это не точка.</p>
+    </li>
+    <li>
+      <h3>Абзац надёжнее двумя словами</h3>
+      <p>Одно «абзац» срабатывает, только если стоит отдельной фразой. Посреди речи говорите «новый абзац»
+        или «с нового абзаца».</p>
+    </li>
+    <li>
+      <h3>Обращение — в конце</h3>
+      <p>Сначала текст, потом «Голос, команда». Если слово «Голос» встретилось и в самом тексте,
+        командой считается то, что после последнего обращения.</p>
+    </li>
+    <li>
+      <h3>После «отмены» ничего не говорите</h3>
+      <p>Отмена срабатывает, только если это последние слова диктовки. Если после неё продолжить говорить, отмены не будет.</p>
+    </li>
+    <li>
+      <h3>Перед «ещё раз» не трогайте текст</h3>
+      <p>Программа стирает ровно столько знаков, сколько вставила, и пишет новый вариант на их место.
+        Если курсор переехал, сотрётся не то.</p>
+    </li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <p class="foot-mark"><img src="logo.svg" alt="" width="28" height="28"> Гига Голос</p>
+    <p>Основан на <a href="https://github.com/moznoazachem/giga-pisar-cli">Гига Писаре</a>,
+      лицензия MIT, © 2026 giga-pisar contributors.
+      Распознавание речи — модель GigaAM от SberDevices, лицензия MIT.
+      Шрифты Golos Text и Unbounded, лицензия SIL OFL.</p>
+  </div>
+</footer>
+
+</body>
+</html>

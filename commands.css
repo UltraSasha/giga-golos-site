@@ -1,0 +1,105 @@
+/* Гига Голос: страница «Голосовые команды». Общее — в style.css, здесь только своё. */
+
+/* ── компактная шапка вместо первого экрана */
+.page-head { padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+.page-head-copy {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding-top: clamp(1.5rem, 5vw, 3.5rem);
+}
+.page-head h1 {
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.page-head .lead { max-width: 40rem; }
+.bar a[aria-current="page"] { opacity: 1; text-decoration: underline; text-decoration-color: var(--marker); text-decoration-thickness: 0.14em; }
+
+/* ── секции */
+.cmd-section h2 { max-width: none; }
+.table-title { margin-top: 3rem; font-size: var(--s2); }
+.cmd-section .table-title + .pairs,
+.cmd-section .table-title + .section-lead + .pairs { margin-top: 1.25rem; }
+.cmd-section .table-title + .section-lead { margin-top: 0.6rem; }
+.cmd-section .pairs:first-of-type { margin-top: 1.5rem; }
+.need-row { margin-top: 1rem; }
+
+/* «Нужен Мозг» и «Без Мозга» */
+.need {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  border: 2px solid var(--ultra);
+  background: var(--ultra);
+  color: #fff;
+  font: 600 var(--s-1)/1.4 var(--body);
+  white-space: nowrap;
+}
+.need-no { background: transparent; color: var(--text); border-color: var(--line); }
+.pairs td > .need { display: block; width: max-content; margin-bottom: 0.5rem; }
+:root[data-theme="dark"] .need:not(.need-no) { background: #2A3270; border-color: #8C98FF; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .need:not(.need-no) { background: #2A3270; border-color: #8C98FF; }
+}
+
+/* ── таблицы знаков: сказать / знак / пример */
+.signs td { width: auto; }
+.signs td:first-child { width: 34%; font-weight: 500; }
+.signs td:first-child q { color: var(--text); }
+.signs td.glyph-cell { width: 9rem; }
+.signs td:last-child { font-weight: 400; }
+.glyph {
+  display: inline-grid; place-items: center;
+  min-width: 2.6rem; height: 2.6rem; padding: 0 0.6rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 0 var(--line);
+  font: 600 var(--s2)/1 var(--display);
+  color: var(--text);
+}
+.glyph-word { height: auto; min-height: 2.6rem; width: 7.5rem; font: 500 var(--s-1)/1.25 var(--body); text-align: center; }
+.signs q, .keep q, .brain q, .labels q { display: inline; }
+.signs td:last-child q { display: block; }
+.out { display: block; margin-top: 0.25rem; font-weight: 500; }
+
+.pairs small { font-weight: 400; }
+.pairs td small { max-width: 52ch; }
+.keep td:last-child { font-weight: 400; color: var(--muted); }
+.keep td:last-child q { color: var(--text); }
+
+.brain td:first-child { width: 40%; }
+.labels td:first-child { width: 50%; }
+.labels .chip { margin: 0; }
+
+/* ── пометка про обращение */
+.wake-note {
+  margin-top: 1.5rem;
+  max-width: 62ch;
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  border-left: 4px solid var(--marker);
+  font-size: var(--s0);
+}
+
+/* ── советы */
+.tips { padding-bottom: clamp(3.5rem, 8vw, 6.5rem); }
+.tip-list {
+  list-style: none; margin: 2rem 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2rem 2.5rem;
+}
+.tip-list li { border-top: 2px solid var(--text); padding-top: 1rem; }
+.tip-list p { margin-top: 0.5rem; font-size: var(--s0); color: var(--muted); max-width: 40ch; }
+
+/* ── узкие экраны: строки таблиц складываются, как .pairs в style.css */
+@media (max-width: 560px) {
+  .signs tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: start; }
+  .signs td, .signs td:first-child, .signs td.glyph-cell, .brain td:first-child, .labels td:first-child { width: auto; }
+  .signs td:last-child { grid-column: 1 / -1; margin-top: 0.35rem; }
+  .signs td.glyph-cell { justify-self: end; }
+  .glyph-word { max-width: 7rem; }
+  .labels tr { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .table-title { margin-top: 2.5rem; }
+}
+
+.nw { white-space: nowrap; }
