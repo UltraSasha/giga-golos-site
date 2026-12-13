@@ -347,12 +347,14 @@ details p { padding: 0 0 1.2rem; color: var(--muted); max-width: 62ch; }
 .morph .m-said { color: var(--muted); font-weight: 400; transition: opacity 0.3s, color 0.3s; }
 .morph .m-said.strike { text-decoration: line-through; text-decoration-color: var(--rec); opacity: 0.5; }
 .morph .m-out { background-image: linear-gradient(var(--marker), var(--marker));
-  background-repeat: no-repeat; background-size: 0% 100%; transition: background-size 0.5s ease-out;
+  background-repeat: no-repeat; background-size: 0% 100%;
+  transition: background-size 0.5s ease-out, color 0.3s;
   color: inherit; }
 .morph .m-out.lit { background-size: 100% 100%; color: var(--night); }
-.morph .m-out.unlit { background-size: 100% 0%; transition: background-size 0.8s ease-in; }
+.morph .m-out.unlit { background-size: 100% 0%; color: inherit;
+  transition: background-size 0.8s ease-in, color 0.8s ease-in; }
 .morph .m-chip { display: inline-block; font-size: var(--s-1); font-weight: 500; padding: 0.05rem 0.55rem;
-  border-radius: 999px; background: var(--night); color: #fff; margin-right: 0.4rem; }
+  border-radius: 999px; background: var(--ultra); color: #fff; margin-right: 0.4rem; }
 .morph .m-caret { display: inline-block; width: 2px; height: 1.05em; vertical-align: -0.15em;
   background: var(--ultra); animation: blink 1s steps(1) infinite; }
 
