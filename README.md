@@ -13,8 +13,12 @@ GitHub Pages: Settings → Pages → Deploy from a branch → `main`, папка
 Пакет для скачивания лежит в `downloads/` прямо в репозитории; при новой версии
 положите новый .deb и поправьте ссылки в `index.html` и `changelog.html`.
 
-Домен — `giga.golos.cc.cd` (файл `CNAME`). `404.html`, `og:image` и `og:url` написаны
-под него: ресурсы 404 берутся от корня домена `/…`.
+Сейчас сайт работает на `https://ultrasasha.github.io/giga-golos-site/`: под этот адрес
+написаны `og:image`, `og:url`, `canonical` и пути в `404.html` (`/giga-golos-site/…`).
+
+Когда заработает DNS домена `giga.golos.cc.cd`: переименовать `CNAME.domain` в `CNAME`,
+заменить `https://ultrasasha.github.io/giga-golos-site` на `https://giga.golos.cc.cd`
+в `index.html` и `en/index.html`, а в `404.html` — `/giga-golos-site/` на `/`.
 
 Как включить домен и HTTPS:
 1. Репозиторий сделать открытым (GitHub Pages на бесплатном тарифе — только для открытых).
