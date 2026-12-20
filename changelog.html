@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что нового — Гига Голос</title>
+<meta name="description" content="Версии Гига Голоса и что в них изменилось.">
+<meta name="theme-color" content="#2433C8">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="en/changelog.html">
+</head>
+<body>
+<header class="page-head">
+  <nav class="bar" aria-label="Разделы">
+    <a class="wordmark" href="./" aria-label="Гига Голос, на главную">
+      <img src="logo.svg" alt="" width="36" height="36">
+      <span>Гига Голос</span>
+    </a>
+    <ul>
+      <li><a href="./#how">Как это работает</a></li>
+      <li><a href="./#install">Установка</a></li>
+      <li><a href="commands.html">Команды</a></li>
+      <li><a href="./#faq">Вопросы</a></li>
+      <li><a href="https://github.com/UltraSasha/giga-golos">GitHub</a></li>
+    </ul>
+  </nav>
+  <div class="page-title">
+    <h1>Что нового</h1>
+    <p>Все версии Гига Голоса по порядку, новые сверху.</p>
+  </div>
+</header>
+<main>
+<section class="release" aria-labelledby="v0100">
+  <h2 id="v0100">Версия 0.10.0</h2>
+  <time datetime="2026-12-13">13 декабря 2026</time>
+  <ul>
+    <li>Программа называется Гига Голос: новое имя в меню, окнах и пакете (<code>giga-golos</code>), новый значок.</li>
+    <li>Если стоял Гига Писарь, всё переезжает само: настройки, словарь, история, ключи, клавиши и скачанная модель. Пакет giga-golos заменяет giga-pisar.</li>
+    <li>Клавиша по умолчанию — F9, а Alt+F9 — диктовка с Enter. Её можно держать везде, где система сообщает об отпускании.</li>
+    <li>Плашка больше не мелькает чёрным прямоугольником при первой записи.</li>
+    <li>Обращение — «Голос» или «Гига Голос». Слово «голос» в обычной речи командой не становится: обращение узнаётся только после паузы и перед просьбой.</li>
+    <li>Вставка больше не возвращает в буфер обмена пароль из менеджера паролей и не затирает то, что вы скопировали сами.</li>
+    <li>Если Мозг не справился с командой над выделенным текстом, сказанное не пропадает: оно в буфере обмена и в истории.</li>
+    <li>Словарь вырос до пяти с половиной тысяч слов: клавиши и сочетания («контрол цэ» → Ctrl+C), команды, программы, сервисы, сокращения («кмд» → cmd, «пэ эс» → P.S.).</li>
+    <li>Адрес сервера Мозга можно вставлять в любом виде, как в документации сервиса.</li>
+  </ul>
+  <a class="button button-quiet" href="downloads/giga-golos_0.10.0_all.deb" download>Скачать 0.10.0</a>
+</section>
+
+<section class="release" aria-labelledby="v090">
+  <h2 id="v090">Версия 0.9.0</h2>
+  <time datetime="2026-12-13">13 декабря 2026</time>
+  <ul>
+    <li>Первая версия Гига Голоса: пакет для Ubuntu 22.04 и новее, а также Debian 12.</li>
+    <li>Модель распознавания скачивается при первом запуске, один раз; дальше всё работает без интернета.</li>
+    <li>Под Wayland клавишу можно держать (Ubuntu 25.04 и новее), а на Ubuntu 22.04 и 24.04 работает сочетание вроде Ctrl+Alt+Пробел: нажали, сказали, нажали ещё раз.</li>
+    <li>Окно «Вся история» с поиском; историю можно хранить и после перезагрузки.</li>
+    <li>Команды над выделенным текстом и вставка без потерь под GNOME.</li>
+    <li>Словарь из трёх тысяч названий и терминов, свои слова и замены «по смыслу».</li>
+    <li>Окна для Ubuntu 22.04 в упрощённом оформлении.</li>
+  </ul>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-grid">
+    <p class="foot-mark"><img src="logo.svg" alt="" width="28" height="28"> Гига Голос</p>
+    <p>Основан на <a href="https://github.com/moznoazachem/giga-pisar-cli">Гига Писаре</a>,
+      лицензия MIT, © 2026 giga-pisar contributors.
+      Распознавание речи — модель GigaAM от SberDevices, лицензия MIT.
+      Шрифты Golos Text и Unbounded, лицензия SIL OFL.</p>
+    <ul class="foot-links">
+      <li><a href="changelog.html">Что нового</a></li>
+      <li><a href="commands.html">Голосовые команды</a></li>
+      <li><a href="https://github.com/UltraSasha/giga-golos/issues/new">Сообщить об ошибке</a></li>
+      <li><a href="en/">English</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

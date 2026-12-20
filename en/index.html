@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giga Golos — dictation for Linux</title>
+<meta name="description" content="Hold a key and speak Russian: the text appears where your cursor is. Speech recognition runs on your computer, offline. Ubuntu 22.04 and later.">
+<meta name="theme-color" content="#2433C8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Giga Golos">
+<meta property="og:title" content="Giga Golos — dictation for Linux">
+<meta property="og:description" content="Hold a key and speak Russian: the text appears where your cursor is. Speech recognition runs on your computer, offline.">
+<meta property="og:image" content="https://ultrasasha.github.io/giga-golos-site/og-en.png">
+<meta property="og:url" content="https://ultrasasha.github.io/giga-golos-site/en/">
+<link rel="canonical" href="https://ultrasasha.github.io/giga-golos-site/en/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ru" href="../">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* English version: only what differs from the Russian page */
+  q:lang(ru) { quotes: "«" "»" "„" "“"; }
+  .gloss { display: block; margin: -0.55rem 0 0.7rem; font-size: var(--s-1); color: var(--muted); }
+  .demo-lang { margin-top: -0.4rem; color: #DCE1FF; }
+  @media (max-width: 900px) { .install-steps { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) {
+    .grid td:last-child:not([colspan])::before { content: "App windows: "; }
+  }
+</style>
+<script src="../demo.js" defer></script>
+<script src="../motion.js" defer></script>
+</head>
+<body>
+
+<header class="hero">
+  <nav class="bar" aria-label="Sections">
+    <a class="wordmark" href="./" aria-label="Giga Golos, home">
+      <svg class="logo-live" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#2433C8"/>
+        <rect class="lb lb1" x="12" y="28" width="6" height="12" rx="3" fill="#FAFBFE"/>
+        <rect class="lb lb2" x="22" y="22" width="6" height="24" rx="3" fill="#FAFBFE"/>
+        <rect class="lb lb3" x="32" y="17" width="6" height="34" rx="3" fill="#FAFBFE"/>
+        <rect x="45" y="14" width="3.5" height="36" rx="1.75" fill="#FFD84A"/>
+        <rect x="41" y="14" width="11.5" height="3.5" rx="1.75" fill="#FFD84A"/>
+        <rect x="41" y="46.5" width="11.5" height="3.5" rx="1.75" fill="#FFD84A"/>
+      </svg>
+      <span>Giga Golos</span>
+    </a>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="commands.html">Commands</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="https://github.com/UltraSasha/giga-golos">GitHub</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1>Hold a key and speak</h1>
+      <p class="lead">The text appears wherever your cursor is: in an email, a chat, a code editor.
+        Speech is recognized right on your computer, with no internet connection.</p>
+      <p class="cta">
+        <a class="button" href="../downloads/giga-golos_0.10.0_all.deb" download>Download for Ubuntu</a>
+        <span class="cta-note">Version 0.10.0, .deb package, Ubuntu 22.04 or later, free</span>
+      </p>
+    </div>
+
+    <div class="stage" aria-label="Try it: hold the key">
+      <div class="window" aria-hidden="false">
+        <div class="window-top" aria-hidden="true">
+          <span class="window-title">New message</span>
+          <span class="window-close"></span>
+        </div>
+        <p class="doc" id="doc" lang="ru" aria-live="polite">Напиши Вите, что встреча переносится на пятницу, в три часа.</p>
+      </div>
+      <div class="pill" id="pill" data-state="idle" aria-hidden="true">
+        <span class="dot"></span>
+        <span class="pill-label" id="pill-label" lang="ru">Готов</span>
+        <span class="meter"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <button class="key" id="key" type="button" aria-describedby="key-hint">
+        <span class="key-main">F9</span>
+      </button>
+      <p class="key-hint" id="key-hint">Hold F9 on your keyboard, or the key on screen with your mouse, a finger or the space bar, then let go</p>
+      <p class="key-hint demo-lang">Giga Golos is for Russian speech, so the demo dictates in Russian</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="said" aria-labelledby="said-title">
+  <h2 id="said-title">What you say and what you get</h2>
+  <p class="section-lead">Giga Golos does more than write down words. It drops the “um”s, adds punctuation,
+    knows how names are spelled, and follows commands. It listens to Russian, so the examples are in Russian.</p>
+
+  <table class="pairs">
+    <thead>
+      <tr><th scope="col">You say</th><th scope="col">You get</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><q lang="ru">э-э встреча в пятницу запятая в три точка</q></td>
+        <td><span class="morph" lang="ru" data-said="э-э встреча в пятницу запятая в три точка">Встреча в пятницу, в три.</span>
+          <small>Say punctuation out loud (“запятая” is a comma, “точка” a period); hesitations like “э-э” disappear on their own</small></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">залей на гитхаб и проверь в винде</q></td>
+        <td><span class="morph" lang="ru" data-said="залей на гитхаб и проверь в винде">Залей на GitHub и проверь в Windows</span>
+          <small>A dictionary of five and a half thousand names, terms and abbreviations; add your own words in settings</small></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">в общем короче мы решили что релиз в среду. Голос, сделай официальнее</q></td>
+        <td><span class="morph" lang="ru" data-said="в общем короче мы решили что релиз в среду">Принято решение выпустить релиз в среду.</span>
+          <small>“Golos, make it more formal”: the Brain rewrites text with a neural network, if you’ve turned it on</small></td>
+      </tr>
+      <tr>
+        <td>You select a paragraph and say <q lang="ru">сделай короче</q></td>
+        <td><span class="morph" data-said="выделенный абзац">The paragraph is replaced with a shorter one</span>
+          <small>“Make it shorter”: commands work on selected text; Ctrl+Z puts it back</small></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">Голос, ещё раз, попроще</q></td>
+        <td><span class="morph" data-said="прошлая диктовка">Your last dictation is rewritten from scratch</span>
+          <small>“Golos, once more, simpler”: works for two minutes after the text is pasted</small></td>
+      </tr>
+      <tr>
+        <td><q lang="ru">…ой нет. Голос, отмена</q></td>
+        <td><span class="morph morph-cancel" data-said="ой нет">Nothing gets pasted</span>
+          <small>“…oh no. Golos, cancel”</small></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="looks" aria-labelledby="looks-title">
+  <h2 id="looks-title">What it looks like</h2>
+  <p class="section-lead">Regular Ubuntu windows, light or dark to match your system. The interface is in Russian.</p>
+  <div class="looks-grid">
+    <figure class="look look-main"><picture class=""><source srcset="../img/app-main-dark.webp" media="(prefers-color-scheme: dark)"><img src="../img/app-main-light.webp" alt="Giga Golos main window, in Russian: status “Ready — press F9”, the Brain block with a chosen server and editing of every dictation turned on, a list of recent dictations with copy buttons, and a “Full history” row. (light theme)" width="460" height="1041" loading="lazy" decoding="async"></picture>
+      <figcaption>Main window: status, the Brain and recent dictations</figcaption></figure>
+    <figure class="look look-history"><picture class=""><source srcset="../img/app-history-dark.webp" media="(prefers-color-scheme: dark)"><img src="../img/app-history-light.webp" alt="The “Full history” window, in Russian: a search field, dictations grouped by day under “Today” and “Yesterday”, each with a time and “Copy” and “Delete” buttons. (light theme)" width="640" height="768" loading="lazy" decoding="async"></picture>
+      <figcaption>Full history: search and grouping by day</figcaption></figure>
+    <figure class="look look-dict"><picture class=""><source srcset="../img/app-settings-dict-dark.webp" media="(prefers-color-scheme: dark)"><img src="../img/app-settings-dict-light.webp" alt="Settings, Dictionary tab, in Russian: a search for “апач” shows replacements such as “апач кафка” → Apache Kafka; the “апач” and “апачи” entries have the “by meaning” box checked. (light theme)" width="840" height="520" loading="lazy" decoding="async"></picture>
+      <figcaption>Dictionary: your own words, and replacements that apply only when the meaning fits</figcaption></figure>
+    <figure class="look look-pills">
+      <picture class=""><source srcset="../img/app-overlay-listen-dark.webp" media="(prefers-color-scheme: dark)"><img src="../img/app-overlay-listen-light.webp" alt="The recording pill: a red dot, sound level bars and the label “Слушаю” (Listening)." width="204" height="88" loading="lazy" decoding="async"></picture>
+      <picture class=""><source srcset="../img/app-overlay-polish-dark.webp" media="(prefers-color-scheme: dark)"><img src="../img/app-overlay-polish-light.webp" alt="The pill after dictation: a spinner and the label “Причёсываю…” (Tidying up…) while the Brain edits the text." width="198" height="88" loading="lazy" decoding="async"></picture>
+      <figcaption>The pill at the bottom of the screen: <q lang="ru">Слушаю</q> (listening), then <q lang="ru">Причёсываю…</q> (tidying up)</figcaption></figure>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-title">
+  <h2 id="how-title">One dictation, five steps</h2>
+  <p class="section-lead">A small pill stays at the bottom of the screen the whole time, so you can see what’s going on.
+    Like the rest of the app, it speaks Russian.</p>
+  <div class="steps-live" aria-hidden="true">
+    <div class="pill pill-dark" id="steps-pill" data-state="listen">
+      <span class="dot"></span>
+      <span class="pill-label" id="steps-label" lang="ru">Слушаю</span>
+      <span class="meter"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="steps-track"><span id="steps-fill"></span></div>
+  </div>
+  <ol class="steps" id="steps">
+    <li>
+      <span class="chip chip-rec" lang="ru">Слушаю</span>
+      <span class="gloss">Listening</span>
+      <h3>You hold the key</h3>
+      <p>It records, and any music playing gets quieter. You can also tap the key: then it records until you tap again.</p>
+    </li>
+    <li>
+      <span class="chip" lang="ru">Договаривайте…</span>
+      <span class="gloss">Keep talking…</span>
+      <h3>You let go too early</h3>
+      <p>The voice detector hears that you haven’t finished and keeps listening until you pause.</p>
+    </li>
+    <li>
+      <span class="chip" lang="ru">Распознаю</span>
+      <span class="gloss">Recognizing</span>
+      <h3>Speech turns into text</h3>
+      <p>The GigaAM model does this right on your computer. A typical sentence takes a fraction of a second.</p>
+    </li>
+    <li>
+      <span class="chip" lang="ru">Причёсываю…</span>
+      <span class="gloss">Tidying up…</span>
+      <h3>The text gets cleaned up</h3>
+      <p>Punctuation, dictionary, commands. If the Brain is on, it also fixes the wording.</p>
+    </li>
+    <li>
+      <span class="chip chip-done" lang="ru">Готово</span>
+      <span class="gloss">Done</span>
+      <h3>The text is in place</h3>
+      <p>It’s pasted into the window where your cursor is. Whatever was on the clipboard is put back.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="private" aria-labelledby="private-title">
+  <div class="private-head">
+    <h2 id="private-title">Your voice stays on your computer</h2>
+    <div class="box" aria-hidden="true">
+      <span class="box-label">your computer</span>
+      <div class="wave" id="wave"></div>
+    </div>
+  </div>
+  <div class="private-cols">
+    <p>Recognition works offline: the model is stored on your disk. Recordings aren’t saved
+      unless you turn that on in settings.</p>
+    <p>The Brain is optional. It can run right on your computer; if you connect it to an online
+      service instead, only the finished text is sent there. Audio never leaves your computer.</p>
+  </div>
+</section>
+
+<section class="systems" aria-labelledby="systems-title">
+  <h2 id="systems-title">Which systems it runs on</h2>
+  <div class="table-wrap">
+    <table class="grid">
+      <thead>
+        <tr><th scope="col">System</th><th scope="col">Key</th><th scope="col">App windows</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Ubuntu 25.04 and later</th><td>Any key; hold it or press it twice</td><td>Yes</td></tr>
+        <tr><th scope="row">Ubuntu 24.04</th><td>F9 or another shortcut: press, speak, press again. In an Xorg session you can hold the key</td><td>Yes</td></tr>
+        <tr><th scope="row">Ubuntu 22.04</th><td>Same as on 24.04</td><td>Yes, with simpler styling</td></tr>
+        <tr><th scope="row">Ubuntu 20.04</th><td colspan="2">Not supported: its Python is too old</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Debian 12 works too, as do Ubuntu-based systems with the same package versions.
+    Both Wayland and X11 sessions are supported.</p>
+</section>
+
+<section class="install" id="install" aria-labelledby="install-title">
+  <h2 id="install-title">Install</h2>
+  <ol class="install-steps">
+    <li>
+      <h3>Download the package</h3>
+      <p>The file is <code>giga-golos_0.10.0_all.deb</code>, about 140 KB.</p>
+      <p><a class="button button-quiet" href="../downloads/giga-golos_0.10.0_all.deb" download>Download .deb</a></p>
+    </li>
+    <li>
+      <h3>Install it</h3>
+      <p>Double-click the file, or run:</p>
+      <pre><code>sudo apt install ./giga-golos_0.10.0_all.deb</code></pre>
+    </li>
+    <li>
+      <h3>Launch it and wait once</h3>
+      <p>Open Giga Golos from the app menu. On first launch it downloads the speech
+        model, about 170 MB. It only does this once.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">FAQ</h2>
+  <details>
+    <summary>Does it need the internet?</summary>
+    <p>Only to install the app and to download the model on first launch. After that, dictation
+      works offline. The only thing that needs a connection is the Brain, and only if you’ve connected it to an online service.</p>
+  </details>
+  <details>
+    <summary>Which key do I press?</summary>
+    <p>F9 by default; Alt+F9 dictates and then presses Enter.
+      To change it, click <q lang="ru">Сменить клавишу</q> (Change key) in the main window and press the shortcut you want.</p>
+  </details>
+  <details>
+    <summary>Why can’t I hold the key on Ubuntu 22.04 and 24.04?</summary>
+    <p>In these GNOME versions under Wayland, the app is only told when a shortcut is pressed, not when
+      it’s released. So there it works like this: press, speak, press again. In an Xorg session and on
+      Ubuntu 25.04 and later, you can hold the key.</p>
+  </details>
+  <details>
+    <summary>How much disk space and memory does it use?</summary>
+    <p>About 250 MB on disk and about 500 MB of RAM while the model is loaded. If you don’t dictate
+      for a while, the model unloads itself.</p>
+  </details>
+  <details>
+    <summary>Which languages does it understand?</summary>
+    <p>Russian. It doesn’t recognize English speech, but English names of apps and services come out
+      spelled correctly thanks to the dictionary.</p>
+  </details>
+  <details>
+    <summary>How is Giga Golos different from Giga Pisar?</summary>
+    <p>Giga Golos grew out of Giga Pisar, an open-source dictation app (<i lang="ru-Latn">golos</i> is Russian for
+      “voice”, <i lang="ru-Latn">pisar</i> for “scribe”). It adds windows for settings and history, the Brain,
+      the dictionary, the on-screen pill, Wayland support and a package for Ubuntu.</p>
+  </details>
+  <details>
+    <summary>Is there a version for Windows or macOS?</summary>
+    <p>No, Giga Golos is made for Linux. For Windows, there’s
+      <a href="https://github.com/moznoazachem/giga-pisar-cli">Giga Pisar</a>.</p>
+  </details>
+  <details>
+    <summary>How much does it cost?</summary>
+    <p>Nothing. The app is free and open source.</p>
+  </details>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <p class="foot-mark"><img src="../logo.svg" alt="" width="28" height="28"> Giga Golos</p>
+    <p>Based on <a href="https://github.com/moznoazachem/giga-pisar-cli">Giga Pisar</a>,
+      MIT license, © 2026 giga-pisar contributors.
+      Speech recognition: the GigaAM model by SberDevices, MIT license.
+      Fonts: Golos Text and Unbounded, SIL OFL.</p>
+    <ul class="foot-links">
+      <li><a href="changelog.html">What’s new</a></li>
+      <li><a href="commands.html">Voice commands</a></li>
+      <li><a href="https://github.com/UltraSasha/giga-golos/issues/new">Report a bug</a></li>
+      <li><a href="../" hreflang="ru" lang="ru">Русский</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
